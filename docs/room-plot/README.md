@@ -3,9 +3,9 @@
 Built 2026-12-14/15 from the workbook `LCC_Teachers_1stSem_and_2ndSem_Subjects_SY2026-2027.xlsx`.
 The workbook is in `source/` (it includes staff email addresses). `source/data.json` is the extract the pages are built from (names, roles, programs, subjects and rooms, no emails).
 
-This is a standalone static page. It does not read from or write to the scheduler app or its database.
+This is a standalone static page. It does not read from or write to the scheduler app or its database. The sidebar has a link to it (“2nd Sem Room Plot”). The pages are plain static files, so they open without a login.
 
-## Outputs (in this folder)
+## Outputs (in `frontend/public/room-plot/`, served by the site at `/room-plot/`)
 - `plot.html` - interactive plot (day board, weekly view, room use, flags; drag or click to edit; CSV download).
 - `findings.html` - printable findings report (78 findings + the 174 subjects with no teacher).
 
@@ -17,8 +17,8 @@ differ only in spelling are merged; a teacher is shown only where the same code 
 
 ## Rebuild (run inside `source/`)
     python3.12 extract.py "<path to the xlsx>" data.json
-    python3.12 build.py "<output plot .html>"
-    node report.js "<output findings .html>"
+    python3.12 build.py ../../../frontend/public/room-plot/plot.html
+    node report.js ../../../frontend/public/room-plot/findings.html
 - `core.js` - room merging, flags, the plot generator and the live clash check.
 - `template.html` - the page; `build.py` inlines `data.json` and `core.js` into it.
 

@@ -26,6 +26,7 @@ const menuSections = [
     items: [
       { label: 'Dashboard', path: '/', icon: <DashboardIcon /> },
       { label: 'Schedule Builder', path: '/schedule', icon: <CalendarMonth /> },
+      { label: '2nd Sem Room Plot', path: '/room-plot/plot.html', icon: <MeetingRoom />, external: true },
     ],
   },
   {
@@ -143,7 +144,11 @@ export default function AppLayout() {
                 return (
                   <ListItemButton
                     key={item.path}
-                    onClick={() => { navigate(item.path); setMobileOpen(false); }}
+                    onClick={() => {
+                      if (item.external) window.open(item.path, '_blank', 'noopener');
+                      else navigate(item.path);
+                      setMobileOpen(false);
+                    }}
                     sx={{
                       mx: 1, borderRadius: '6px', mb: 0.3,
                       borderLeft: '3px solid',
