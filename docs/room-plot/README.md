@@ -1,7 +1,7 @@
 # LCC 2nd Sem Room Plot (SY 2026-2027)
 
 Built 2026-12-14/15 from the workbook `LCC_Teachers_1stSem_and_2ndSem_Subjects_SY2026-2027.xlsx`.
-The workbook itself is not in this repo because it holds staff email addresses; `source/data.json` is the extract used here (names, roles, programs, subjects and rooms, no emails).
+The workbook is in `source/` (it includes staff email addresses). `source/data.json` is the extract the pages are built from (names, roles, programs, subjects and rooms, no emails).
 
 This is a standalone static page. It does not read from or write to the scheduler app or its database.
 
