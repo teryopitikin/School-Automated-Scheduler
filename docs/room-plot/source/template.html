@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LCC 2nd Sem Room Plot · SY 2026–2027</title>
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--ink:#1c2430;--muted:#667085;--line:#e3e6eb;--soft:#eef0f4;--accent:#1f4e8c;--high:#c62828;--med:#b26a00;--low:#5b6b7f;--highbg:#fdecec;--medbg:#fff4e0;--lowbg:#eef1f5}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,select,input{font:inherit;color:inherit}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:16px clamp(12px,2vw,32px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+header h1{font-size:19px;margin:0}
+header p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.actions{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn:hover{background:var(--soft)}
+select,input[type=search]{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;max-width:100%}
+main{padding:16px clamp(12px,2vw,32px) 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:12.5px}
+.stat.bad b{color:var(--high)}
+details.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+details.note summary{cursor:pointer;font-weight:600}
+details.note ul{margin:8px 0 2px;padding-left:20px;color:#3a4553}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.tab{border:0;background:none;padding:9px 14px;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-weight:600}
+.tab.on{color:var(--accent);border-color:var(--accent)}
+.tab .n{background:var(--highbg);color:var(--high);border-radius:10px;padding:1px 7px;font-size:12px;margin-left:4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--muted);margin-left:auto}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:auto}
+/* day board */
+.board{min-width:1180px}
+.brow{display:grid;grid-template-columns:190px 1fr;border-bottom:1px solid var(--line)}
+.brow:last-child{border-bottom:0}
+.blabel{padding:6px 10px;border-right:1px solid var(--line);position:sticky;left:0;background:#fff;z-index:3;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+.blabel b{font-size:13px}.blabel small{color:var(--muted);font-size:11.5px}
+.bhead .blabel{cursor:default;font-weight:600;color:var(--muted)}
+.btrack{position:relative;min-height:46px;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100%/14) 100%}
+.bhead{position:sticky;top:0;z-index:4;background:#fff}
+.bhead .btrack{min-height:28px;background:none;display:grid;grid-template-columns:repeat(14,1fr)}
+.bhead .btrack span{font-size:11.5px;color:var(--muted);padding:5px 4px;border-left:1px solid var(--line)}
+/* week grid */
+.week{display:grid;grid-template-columns:56px repeat(6,minmax(130px,1fr));min-width:860px}
+.whead{padding:8px;font-weight:600;border-bottom:1px solid var(--line);border-left:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:3}
+.whead small{display:block;font-weight:400;color:var(--muted)}
+.wtimes{position:relative}
+.wtimes span{position:absolute;right:6px;font-size:11px;color:var(--muted);transform:translateY(-50%)}
+.wcol{position:relative;border-left:1px solid var(--line);background-image:linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:100% 52px}
+.s{position:absolute;border-radius:6px;padding:3px 6px;font-size:11.5px;line-height:1.25;overflow:hidden;cursor:grab;border-left:4px solid;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.s b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.s.bad{box-shadow:0 0 0 2px var(--high);background-image:repeating-linear-gradient(135deg,rgba(198,40,40,.13) 0 6px,transparent 6px 12px)}
+.s.warn{box-shadow:0 0 0 2px var(--med)}
+.s.sel{outline:2px solid var(--ink);outline-offset:1px;z-index:2}
+.s.moved::after{content:"moved";position:absolute;right:3px;bottom:2px;font-size:9.5px;opacity:.7}
+.dropping{background-color:#e8f0fb}
+/* tables */
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:#fff}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}tr.click:hover{background:#fafbfc}
+.heat{text-align:center;font-variant-numeric:tabular-nums;min-width:64px}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.pill.high{background:var(--highbg);color:var(--high)}.pill.med{background:var(--medbg);color:var(--med)}.pill.low{background:var(--lowbg);color:var(--low)}
+.meter{height:6px;background:var(--soft);border-radius:3px;min-width:90px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent)}
+/* drawer */
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.08);transform:translateX(105%);transition:transform .18s;z-index:20;overflow:auto;padding:18px}
+#drawer.open{transform:none}
+#drawer h2{font-size:17px;margin:0 28px 2px 0}
+#drawer .x{position:absolute;top:12px;right:12px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
+#drawer dl{display:grid;grid-template-columns:92px 1fr;gap:5px 10px;margin:12px 0}
+#drawer dt{color:var(--muted)}#drawer dd{margin:0}
+#drawer h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:16px 0 6px}
+.meet{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.meet select{width:100%}.meet .full{grid-column:1/-1}
+.issue{border-radius:8px;padding:6px 9px;margin-bottom:5px;font-size:13px}
+.issue.high{background:var(--highbg);color:#8e1b1b}.issue.med{background:var(--medbg);color:#7a4800}.issue.low{background:var(--lowbg);color:#3d4a5c}
+.link{color:var(--accent);cursor:pointer;text-decoration:underline;background:none;border:0;padding:0}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+@media (max-width:700px){.legend{margin-left:0}.actions{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>LCC 2nd Semester Room Plot · SY 2026–2027</h1>
+    <p>Monday–Saturday, 7:00am–9:00pm · generated from <em>LCC_Teachers_1stSem_and_2ndSem_Subjects_SY2026-2027.xlsx</em></p>
+  </div>
+  <div class="actions">
+    <label>Lab hours per unit <select id="labHours"><option value="3">3 hours</option><option value="2">2 hours</option><option value="1">1 hour</option></select></label>
+    <button class="btn" id="csv">Download CSV</button>
+    <button class="btn" id="reset">Reset to generated plot</button>
+  </div>
+</header>
+<main>
+  <div class="stats" id="stats"></div>
+  <details class="note">
+    <summary>How this plot was made — read before relying on it</summary>
+    <ul>
+      <li>The workbook has <b>no days or times</b>. It lists 1st-sem teachers, the rooms, and the 2nd-sem prospectus. The plot below is a <b>generated proposal</b>: every 2nd-sem subject was placed in a free room and time so that no room and no section is double-booked.</li>
+      <li>Each program and year level is treated as <b>one section</b>, because the workbook has no section or enrolment counts.</li>
+      <li>Hours: lecture = 1 hour per unit each week (3 units = two 1½-hour meetings, 2 units = one 2-hour meeting, NSTP = one 3-hour meeting, Saturday preferred). Lab hours per unit can be changed at the top right.</li>
+      <li>Rooms: a subject goes first to rooms its program already uses. Lab rows go to computer or science labs, PE and PATHFIT to the gym, DEFTAC or field.</li>
+      <li>Teachers: shown <b>only</b> where the same subject (same code and title) was taught in 1st sem. All other subjects have no teacher yet.</li>
+      <li>You can drag a class to another time or room, or click it to edit. Clashes are re-checked on every change and saved in this browser.</li>
+    </ul>
+  </details>
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+</main>
+<aside id="drawer"></aside>
+<script>const RAW=/*DATA*/;</script>
+<script>/*CORE*/</script>
+<script>
+(function(){
+const KEY='lcc-plot-2ndsem-sy2627-v1';
+const $=(s,r)=>(r||document).querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let model,sessions,check,cls,roomById;
+const ui={tab:'board',day:0,mode:'room',key:null,sel:null,fcat:'All'};
+const HUES=[212,28,150,340,265,95,185,5,48,300,125,235];
+const progHue={};
+function color(p){const h=progHue[p];return{bg:`hsl(${h} 70% 92%)`,bd:`hsl(${h} 55% 42%)`,ink:`hsl(${h} 45% 20%)`}}
+
+function generate(labHours,keep){
+  model=buildModel(RAW,{labHours});
+  cls=new Map(model.classes.map(c=>[c.id,c]));roomById=new Map(model.rooms.map(r=>[r.id,r]));
+  [...new Set(model.classes.map(c=>c.program))].forEach((p,i)=>progHue[p]=HUES[i%HUES.length]);
+  sessions=model.sessions.map(s=>Object.assign({},s));
+  if(keep&&saved.labHours===labHours&&saved.moves){sessions.forEach(s=>{const m=saved.moves[s.id];if(m){s.day=m.day;s.start=m.start;s.room=m.room;s.auto=false}})}
+  recheck();
+}
+function recheck(){check=checkPlot(model,sessions)}
+function save(){const moves={};sessions.forEach(s=>{if(!s.auto)moves[s.id]={day:s.day,start:s.start,room:s.room}});saved={labHours:model.opts.labHours,moves};try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+const issuesOf=s=>check.bySession.get(s.id)||[];
+const worst=list=>list.some(f=>f.sev==='high')?'high':list.some(f=>f.sev==='med')?'med':list.length?'low':'';
+const badSessions=()=>sessions.filter(s=>issuesOf(s).length);
+
+function stats(){
+  const placed=sessions.filter(s=>s.day!=null),hrs=placed.reduce((a,s)=>a+s.dur,0)/60,cap=model.rooms.length*84;
+  const used=new Set(placed.map(s=>s.room)).size,bad=badSessions().length,noT=model.classes.filter(c=>!c.off&&!c.teacher).length;
+  const items=[[model.classes.filter(c=>!c.off).length,'subjects plotted of '+model.classes.length],[placed.length,'weekly meetings'],[used+' / '+model.rooms.length,'rooms in use'],[Math.round(hrs)+' h','of '+cap+' room-hours ('+Math.round(hrs/cap*100)+'%)'],[bad,'meetings with a clash',bad>0],[noT,'subjects with no teacher',noT>0],[model.flags.length,'data issues in the workbook',true]];
+  $('#stats').innerHTML=items.map(i=>`<div class="stat ${i[2]?'bad':''}"><b>${i[0]}</b><span>${i[1]}</span></div>`).join('');
+}
+function tabs(){
+  const n=badSessions().length+model.flags.length;
+  const t=[['board','Day board (all rooms)'],['week','Weekly view'],['use','Room use'],['flags','Flags <span class="n">'+n+'</span>']];
+  $('#tabs').innerHTML=t.map(x=>`<button class="tab ${ui.tab===x[0]?'on':''}" data-tab="${x[0]}">${x[1]}</button>`).join('');
+}
+function legend(){return '<div class="legend">'+Object.keys(progHue).map(p=>`<span><i style="background:${color(p).bd}"></i>${esc(p)}</span>`).join('')+'</div>'}
+function card(s,style,lines){
+  const c=cls.get(s.classId),col=color(c.program),w=worst(issuesOf(s));
+  return `<div class="s ${w==='high'?'bad':w==='med'?'warn':''} ${ui.sel===c.id?'sel':''} ${s.auto?'':'moved'}" draggable="true" data-sid="${s.id}" style="${style};background-color:${col.bg};border-color:${col.bd};color:${col.ink}" title="${esc(c.code+' – '+c.title+'\n'+c.block+'\n'+fmtTime(s.start)+'–'+fmtTime(s.start+s.dur)+(c.teacher?'\n'+c.teacher:'\nNo teacher yet'))}"><b>${esc(lines[0])}</b><span>${esc(lines[1])}</span><span>${esc(lines[2]||'')}</span></div>`;
+}
+// put overlapping meetings side by side so a clash is visible
+function lanes(list){
+  list.sort((a,b)=>a.start-b.start);const ends=[];
+  list.forEach(s=>{let i=ends.findIndex(e=>e<=s.start);if(i<0){i=ends.length;ends.push(0)}ends[i]=s.start+s.dur;s._lane=i});
+  return Math.max(1,ends.length);
+}
+function boardView(){
+  const hours=[];for(let h=7;h<21;h++)hours.push('<span>'+fmtTime(h*60)+'</span>');
+  let h=`<div class="bar">${DAYS.map((d,i)=>`<button class="chip ${ui.day===i?'on':''}" data-day="${i}">${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][i]}</button>`).join('')}${legend()}</div><div class="panel" style="max-height:78vh"><div class="board"><div class="brow bhead"><div class="blabel">Room</div><div class="btrack">${hours.join('')}</div></div>`;
+  model.rooms.forEach(r=>{
+    const list=sessions.filter(s=>s.day===ui.day&&s.room===r.id),n=lanes(list),used=list.reduce((a,s)=>a+s.dur,0)/60;
+    h+=`<div class="brow"><div class="blabel" data-goto="room" data-id="${esc(r.id)}"><b>${esc(r.name)}</b><small>${({lecture:'Classroom',comlab:'Computer lab',chemlab:'Science lab',gym:'Gym / field'})[r.kind]} · ${used}h of 14h</small></div><div class="btrack" data-drop="board" data-room="${esc(r.id)}" style="height:${Math.max(46,n*42+4)}px">`;
+    list.forEach(s=>{const c=cls.get(s.classId);h+=card(s,`left:${(s.start-DAY_START)/840*100}%;width:calc(${s.dur/840*100}% - 2px);top:${2+s._lane*42}px;height:40px`,[c.code,c.program+' '+c.year+(c.teacher?' · '+c.teacher:'')])});
+    h+='</div></div>';
+  });
+  return h+'</div></div>';
+}
+function entities(){
+  const hrs={};sessions.forEach(s=>{if(s.day==null)return;const c=cls.get(s.classId);const k=ui.mode==='room'?s.room:ui.mode==='block'?c.block:c.teacher;if(k)hrs[k]=(hrs[k]||0)+s.dur/60});
+  if(ui.mode==='room')return model.rooms.map(r=>({id:r.id,label:r.name,h:hrs[r.id]||0}));
+  if(ui.mode==='block')return model.blocks.map(b=>({id:b.id,label:b.id,h:hrs[b.id]||0}));
+  return model.teachers.filter(t=>hrs[t.id]).map(t=>({id:t.id,label:t.name,h:hrs[t.id]}));
+}
+function weekView(){
+  const ents=entities();if(!ents.some(e=>e.id===ui.key))ui.key=ents.length?ents[0].id:null;
+  const H=52,px=m=>(m-DAY_START)/60*H;
+  let h=`<div class="bar">${[['room','By room'],['block','By program & year'],['teacher','By teacher']].map(m=>`<button class="chip ${ui.mode===m[0]?'on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}<select id="ent">${ents.map(e=>`<option value="${esc(e.id)}" ${e.id===ui.key?'selected':''}>${esc(e.label)} — ${e.h}h</option>`).join('')}</select>${legend()}</div>`;
+  if(!ui.key)return h+'<div class="panel empty">Nothing to show.</div>';
+  const mine=sessions.filter(s=>{if(s.day==null)return false;const c=cls.get(s.classId);return ui.mode==='room'?s.room===ui.key:ui.mode==='block'?c.block===ui.key:c.teacher===ui.key});
+  h+='<div class="panel" style="max-height:82vh"><div class="week"><div class="whead"></div>'+DAYS.map((d,i)=>{const u=mine.filter(s=>s.day===i).reduce((a,s)=>a+s.dur,0)/60;return `<div class="whead">${d}<small>${u}h</small></div>`}).join('');
+  h+=`<div class="wtimes" style="height:${14*H}px">`;for(let t=8;t<21;t++)h+=`<span style="top:${px(t*60)}px">${fmtTime(t*60)}</span>`;h+='</div>';
+  DAYS.forEach((d,i)=>{
+    const list=mine.filter(s=>s.day===i),n=lanes(list);
+    h+=`<div class="wcol" data-drop="week" data-day="${i}" style="height:${14*H}px">`;
+    list.forEach(s=>{const c=cls.get(s.classId),r=roomById.get(s.room);
+      const l2=ui.mode==='room'?c.program+' '+c.year:(r?r.name:''),l3=ui.mode==='teacher'?c.program+' '+c.year:(c.teacher||'No teacher yet');
+      h+=card(s,`top:${px(s.start)+1}px;height:${s.dur/60*H-2}px;left:calc(${s._lane/n*100}% + 2px);width:calc(${100/n}% - 4px)`,[c.code+' · '+fmtTime(s.start)+'–'+fmtTime(s.start+s.dur),l2,l3])});
+    h+='</div>';
+  });
+  return h+'</div></div>';
+}
+function useView(){
+  const rows=model.rooms.map(r=>{const d=[0,0,0,0,0,0];sessions.forEach(s=>{if(s.room===r.id&&s.day!=null)d[s.day]+=s.dur/60});return{r,d,t:d.reduce((a,b)=>a+b,0)}}).sort((a,b)=>b.t-a.t);
+  let h='<div class="panel"><table><thead><tr><th>Room</th><th>Type</th><th>Programs using it</th>'+DAYS.map(d=>`<th class="num">${d}</th>`).join('')+'<th class="num">Week</th><th>Of 84 hours</th></tr></thead><tbody>';
+  rows.forEach(x=>{h+=`<tr class="click" data-goto="room" data-id="${esc(x.r.id)}"><td><b>${esc(x.r.name)}</b>${x.r.aliases.length>1?'<br><small style="color:var(--med)">also listed as '+esc(x.r.aliases.slice(1).join(', '))+'</small>':''}</td><td>${({lecture:'Classroom',comlab:'Computer lab',chemlab:'Science lab',gym:'Gym / field'})[x.r.kind]}</td><td>${esc(x.r.programs.join(', ')||'—')}</td>`+x.d.map(v=>`<td class="heat" style="background:rgba(31,78,140,${(v/14*0.75).toFixed(2)});color:${v/14>0.55?'#fff':'inherit'}">${v||'·'}</td>`).join('')+`<td class="num"><b>${x.t}h</b></td><td><div class="meter"><i style="width:${x.t/84*100}%"></i></div><small>${Math.round(x.t/84*100)}%${x.t===0?' · unused':''}</small></td></tr>`});
+  return h+'</tbody></table></div>';
+}
+function flagsView(){
+  const live=[];
+  badSessions().forEach(s=>{const c=cls.get(s.classId);issuesOf(s).forEach(f=>live.push({sev:f.sev,cat:'Plot clashes',title:c.code+' – '+c.title+' ('+c.block+')',detail:(s.day==null?'':DAYS[s.day]+' '+fmtTime(s.start)+'–'+fmtTime(s.start+s.dur)+' in '+(roomById.get(s.room)||{}).name+'. ')+f.text,ref:{type:'class',id:c.id}}))});
+  check.longDays.forEach(l=>live.push({sev:'med',cat:'Plot clashes',title:l.block+' has '+l.hours+' class hours on '+DAYS[l.day],detail:'More than 9 hours of classes in one day.',ref:{type:'block',id:l.block}}));
+  const all=live.concat(model.flags),cats=['All',...new Set(all.map(f=>f.cat))],ord={high:0,med:1,low:2};
+  const list=all.filter(f=>ui.fcat==='All'||f.cat===ui.fcat).sort((a,b)=>ord[a.sev]-ord[b.sev]);
+  let h=`<div class="bar">${cats.map(c=>`<button class="chip ${ui.fcat===c?'on':''}" data-fcat="${esc(c)}">${esc(c)} · ${c==='All'?all.length:all.filter(f=>f.cat===c).length}</button>`).join('')}</div>`;
+  if(!live.length)h+='<div class="issue low" style="margin-bottom:12px">The plot itself has no clashes right now: no room, section or known teacher is double-booked, and every meeting is inside 7am–9pm. The flags below are inconsistencies in the workbook data.</div>';
+  h+='<div class="panel"><table><thead><tr><th>Level</th><th>Area</th><th>What is inconsistent</th><th></th></tr></thead><tbody>';
+  list.forEach(f=>{h+=`<tr><td><span class="pill ${f.sev}">${({high:'Must fix',med:'Check',low:'Minor'})[f.sev]}</span></td><td>${esc(f.cat)}</td><td><b>${esc(f.title)}</b><br><span style="color:#3a4553">${esc(f.detail)}</span></td><td>${f.ref?`<button class="link" data-ref="${f.ref.type}" data-id="${esc(f.ref.id)}">Show</button>`:''}</td></tr>`});
+  if(!list.length)h+='<tr><td colspan="4" class="empty">Nothing here.</td></tr>';
+  return h+'</tbody></table></div>';
+}
+function drawer(){
+  const d=$('#drawer');if(!ui.sel){d.classList.remove('open');return}
+  const c=cls.get(ui.sel),mine=sessions.filter(s=>s.classId===c.id);
+  const times=[];for(let t=DAY_START;t<DAY_END;t+=STEP)times.push(t);
+  const fit=model.rooms.filter(r=>r.kind===c.need),rest=model.rooms.filter(r=>r.kind!==c.need);
+  let h=`<button class="x" data-close>×</button><h2>${esc(c.code)}</h2><div>${esc(c.title)}</div><dl><dt>Section</dt><dd><button class="link" data-ref="block" data-id="${esc(c.block)}">${esc(c.block)}</button></dd><dt>Units / type</dt><dd>${c.units} · ${esc(c.type)} · ${c.hours}h a week</dd><dt>Teacher</dt><dd>${c.teacher?`<button class="link" data-ref="teacher" data-id="${esc(c.teacher)}">${esc(c.teacher)}</button><br><small style="color:var(--muted)">${esc(c.teacherNote)}</small>`:'<span style="color:var(--high)">None on record for 2nd sem</span>'}</dd><dt>Curriculum</dt><dd>${esc(c.curriculum)}</dd><dt>Excel row</dt><dd>${c.row} in “2nd Sem Subjects (Prospectus)”</dd></dl>`;
+  if(c.off)h+='<div class="issue med">Not plotted: 6-unit practicum / internship, treated as off-campus.</div>';
+  c.notes.forEach(n=>h+=`<div class="issue low">${esc(n)}</div>`);
+  if(c.fallback)h+='<div class="issue med">No free lab or gym slot was found, so it was placed in a classroom.</div>';
+  if(mine.length)h+='<h3>Meetings</h3>';
+  mine.forEach(s=>{
+    h+=`<div class="meet" data-sid="${s.id}"><select data-f="day"><option value="">Not plotted</option>${DAYS.map((x,i)=>`<option value="${i}" ${s.day===i?'selected':''}>${x}</option>`).join('')}</select><select data-f="start">${times.filter(t=>t+s.dur<=DAY_END).map(t=>`<option value="${t}" ${s.start===t?'selected':''}>${fmtTime(t)}–${fmtTime(t+s.dur)}</option>`).join('')}</select><select class="full" data-f="room"><optgroup label="Suitable rooms">${fit.map(r=>`<option value="${esc(r.id)}" ${s.room===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</optgroup><optgroup label="Other rooms">${rest.map(r=>`<option value="${esc(r.id)}" ${s.room===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</optgroup></select><div class="full">${issuesOf(s).map(f=>`<div class="issue ${f.sev}">${esc(f.text)}</div>`).join('')||'<small style="color:var(--muted)">No clash.</small>'}</div>${s.room?`<div class="full"><button class="link" data-ref="room" data-id="${esc(s.room)}">Open this room’s week</button></div>`:''}</div>`;
+  });
+  d.innerHTML=h;d.classList.add('open');
+}
+function render(){
+  stats();tabs();
+  $('#view').innerHTML=ui.tab==='board'?boardView():ui.tab==='week'?weekView():ui.tab==='use'?useView():flagsView();
+  drawer();
+}
+function go(type,id){
+  if(type==='class'){ui.sel=id;const s=sessions.find(x=>x.classId===id&&x.day!=null);if(s){ui.tab='board';ui.day=s.day}}
+  else{ui.tab='week';ui.mode=type;ui.key=id}
+  render();
+  if(type==='class'){const el=document.querySelector('.s.sel');if(el)el.scrollIntoView({block:'center',inline:'center'})}
+}
+function move(s,p){Object.assign(s,p);s.auto=false;recheck();save();render()}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab],[data-day],[data-mode],[data-fcat],[data-ref],[data-goto],[data-close],.s');
+  if(!t||t.closest('.meet')&&!t.dataset.ref)return;
+  if(t.dataset.close!==undefined){ui.sel=null;render();return}
+  if(t.dataset.ref){go(t.dataset.ref,t.dataset.id);return}
+  if(t.dataset.goto){go(t.dataset.goto,t.dataset.id);return}
+  if(t.classList.contains('s')){const s=sessions.find(x=>x.id===t.dataset.sid);ui.sel=ui.sel===s.classId?null:s.classId;render();return}
+  if(t.dataset.tab)ui.tab=t.dataset.tab;else if(t.dataset.mode){ui.mode=t.dataset.mode;ui.key=null}else if(t.dataset.fcat)ui.fcat=t.dataset.fcat;else if(t.dataset.day!==undefined&&t.classList.contains('chip'))ui.day=+t.dataset.day;else return;
+  render();
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='ent'){ui.key=e.target.value;render();return}
+  if(e.target.id==='labHours'){if(Object.keys(saved.moves||{}).length&&!confirm('Changing lab hours rebuilds the plot and discards your manual moves. Continue?')){e.target.value=model.opts.labHours;return}saved={};generate(+e.target.value,false);save();ui.sel=null;render();return}
+  const m=e.target.closest('.meet');if(!m)return;
+  const s=sessions.find(x=>x.id===m.dataset.sid),f=e.target.dataset.f,v=e.target.value;
+  if(f==='day'){if(v==='')move(s,{day:null,start:null,room:null});else move(s,{day:+v,start:s.start==null?DAY_START:s.start,room:s.room||m.querySelector('[data-f=room]').value})}
+  else if(f==='start')move(s,{start:+v,day:s.day==null?0:s.day,room:s.room||m.querySelector('[data-f=room]').value});
+  else move(s,{room:v,day:s.day==null?0:s.day,start:s.start==null?DAY_START:s.start});
+});
+let drag=null;
+document.addEventListener('dragstart',e=>{const el=e.target.closest&&e.target.closest('.s');if(!el)return;const r=el.getBoundingClientRect();drag={id:el.dataset.sid,dx:e.clientX-r.left,dy:e.clientY-r.top};e.dataTransfer.setData('text/plain',drag.id);e.dataTransfer.effectAllowed='move'});
+document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('[data-drop]');if(z&&drag){e.preventDefault();document.querySelectorAll('.dropping').forEach(x=>x.classList.remove('dropping'));z.classList.add('dropping')}});
+document.addEventListener('dragend',()=>{drag=null;document.querySelectorAll('.dropping').forEach(x=>x.classList.remove('dropping'))});
+document.addEventListener('drop',e=>{
+  const z=e.target.closest&&e.target.closest('[data-drop]');if(!z||!drag)return;e.preventDefault();
+  const s=sessions.find(x=>x.id===drag.id),r=z.getBoundingClientRect();let start,p;
+  if(z.dataset.drop==='board'){start=DAY_START+Math.round((e.clientX-drag.dx-r.left)/r.width*840/STEP)*STEP;p={room:z.dataset.room,day:ui.day}}
+  else{start=DAY_START+Math.round((e.clientY-drag.dy-r.top)/r.height*840/STEP)*STEP;p={day:+z.dataset.day}}
+  p.start=Math.max(DAY_START,Math.min(DAY_END-s.dur,start));drag=null;move(s,p);
+});
+$('#reset').onclick=()=>{if(!confirm('Discard all manual moves and go back to the generated plot?'))return;saved={};generate(model.opts.labHours,false);save();ui.sel=null;render()};
+$('#csv').onclick=()=>{
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const rows=[['Program','Year','Code','Title','Type','Units','Teacher','Day','Start','End','Room','Flags']];
+  model.classes.forEach(c=>{const mine=sessions.filter(s=>s.classId===c.id);
+    if(!mine.length)rows.push([c.program,c.year,c.code,c.title,c.type,c.units,c.teacher||'','','','','','Not plotted (off-campus)']);
+    mine.forEach(s=>rows.push([c.program,c.year,c.code,c.title,c.type,c.units,c.teacher||'',s.day==null?'':DAYS[s.day],s.day==null?'':fmtTime(s.start),s.day==null?'':fmtTime(s.start+s.dur),s.room?roomById.get(s.room).name:'',issuesOf(s).map(f=>f.text).concat(c.teacher?[]:['No teacher']).join(' | ')]))});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='LCC_2ndSem_Room_Plot.csv';a.click();
+};
+const lh=[1,2,3].includes(saved.labHours)?saved.labHours:3;$('#labHours').value=lh;
+generate(lh,true);render();
+window.__plot={get model(){return model},get sessions(){return sessions},get check(){return check},move};
+})();
+</script>
+</body>
+</html>
